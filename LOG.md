@@ -35,10 +35,10 @@ Phần này Nam đã ghi trong lúc hỏi đáp với agent (bản minh họa do
 
 ## 3. Duyệt spec
 
-- Tên tệp spec: ...
-- `node check.mjs spec <tệp spec>` lần đầu (bản agent viết): ...
-- Điều đã sửa khi duyệt (nhờ agent sửa hay tự sửa tay, sửa gì): ...
-- `node check.mjs spec <tệp spec>` sau khi sửa: ...
+- Tên tệp spec: `docs/specs/task-search-filter.md`
+- `node check.mjs spec <tệp spec>` lần đầu (bản agent viết): Kết quả: 6/7 mục đạt. (chưa đạt tiêu chí #7 ghi mơ hồ "ra đúng các việc của Hà"; mới có 6/7 loại trường hợp biên, thiếu khoảng trắng thừa)
+- Điều đã sửa khi duyệt (nhờ agent sửa hay tự sửa tay, sửa gì): Nhờ AI đối chiếu `requester-notes.md`, `LOG.md` mục 2 và `data/tasks.json`, kiểm chứng và sửa: (1) thêm tiêu chí khoảng trắng thừa ở đầu, cuối và giữa hai chữ (`q=  dang   nhap  ` → HTTP 200, việc #1, #5) cho đủ 7 loại trường hợp biên; (2) sửa tiêu chí `assignee_id=3` ghi rõ kết quả `việc #1, #5`; (3) sửa lọc theo khoảng hạn bỏ việc chưa đặt hạn (#4) theo lời chị Linh (`due_from=2026-12-10&due_to=2026-12-14` → `#2, #3, #5`; `due_to=2026-12-31` → `#1, #2, #3, #5, #6`); (4) sửa tham số lạ (`assignee=3`) trả 400 `INVALID_QUERY` theo lời Hà thay vì bỏ qua; (5) sửa mục "Cách tìm và lọc đã chốt" đúng hành vi và đúng nguồn quyết định (tách "đ thành d" là đề xuất của agent Nam đồng ý, thêm khoảng trắng thừa theo lời Hà, sửa lọc hạn theo lời chị Linh, tham số lạ theo lời Hà); (6) cập nhật trạng thái thành "đã duyệt".
+- `node check.mjs spec <tệp spec>` sau khi sửa: Kết quả: 7/7 mục đạt. (đủ 7/7 loại trường hợp biên)
 
 ## 4. Lập plan
 
